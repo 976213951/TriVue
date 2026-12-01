@@ -8,11 +8,11 @@ const pageName=computed(()=>route.path.includes('compaction')?'组件与消融�
 </script>
 <template>
   <AppShell>
-    <template #brand><RouterLink class="brand" to="/benchmark" aria-label="ScalaFusion 整套系统对照"><span class="brand-mark" aria-hidden="true">SF</span><strong>ScalaFusion</strong></RouterLink></template>
+    <template #brand><RouterLink class="brand" :to="{ name: 'storage-benchmark' }" aria-label="ScalaFusion 整套系统对照"><span class="brand-mark" aria-hidden="true">SF</span><strong>ScalaFusion</strong></RouterLink></template>
     <template #navigation>
       <p class="nav-group-label">工作区</p>
       <nav class="snow-nav" aria-label="系统导航">
-        <RouterLink to="/benchmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>整套系统对照</span></RouterLink>
+        <RouterLink :to="{ name: 'storage-benchmark' }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>整套系统对照</span></RouterLink>
         <RouterLink to="/diagnostics/compaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7M2 20h20"/></svg><span>组件与消融实验</span></RouterLink>
         <RouterLink to="/diagnostics/engines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M16 7h2m-2 10h2"/></svg><span>块存储诊断</span></RouterLink>
       </nav>

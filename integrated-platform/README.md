@@ -93,7 +93,7 @@ node scripts/prepare-portal-shell.mjs
 
 ### 存算分离
 
-整合站使用 `public/system-3/` 中基于 2026-11-26 ScalaFusion 交付包构建的前端。Vite 开发和预览均可打开 `/ScalaFusion`。独立部署整合站时，将 `/ScalaFusion` 及其子页面回退到 `system-3/index.html`，并保留 `/system-3/api`、`/system-3/ws` 转发。
+整合站使用 `public/system-3/` 中基于 2026-11-26 ScalaFusion 交付包构建的前端。Vite 开发和预览均可打开 `/ScalaFusion`。独立部署整合站时，将 `/ScalaFusion` 及其子页面回退到 `system-3/index.html`，并保留 `/system-3/api`、`/system-3/ws` 转发。 存算分离独立站点可在入口 HTML 中加入 `<meta name="scalafusion-root-entry" content="/">`，让根地址打开整套系统对照，并将旧 `/system-3/benchmark` 地址保留为兼容入口。
 
 整套系统对照页沿用 2026-11-26 正式入口使用的评分逻辑，默认展示大规模负载已验收对照。吞吐与资源开销评分由业务吞吐、SSD 接口读写总量、存储 Pod 发送量构成，权重为 60、20、20。可切换到在线标准负载验收。按下面的命令构建和更新存算分离前端。
 
