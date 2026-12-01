@@ -95,7 +95,7 @@ node scripts/prepare-portal-shell.mjs
 
 整合站使用 `public/system-3/` 中基于 2026-11-26 ScalaFusion 交付包构建的前端。Vite 开发和预览均可打开 `/ScalaFusion`。独立部署整合站时，将 `/ScalaFusion` 及其子页面回退到 `system-3/index.html`，并保留 `/system-3/api`、`/system-3/ws` 转发。
 
-这版使用交付包自带的在线和历史验收入口。11 月 9 日整合页面的独立大规模负载切换控件仅见于该次构建产物。按下面的命令构建和更新存算分离前端。
+这版提供在线和历史验收入口。首次打开时，若在线结果接口返回服务器错误，页面会明确标注并显示交付包中的大规模验收归档。仍可在实验记录中手动选择在线或历史结果。按下面的命令构建和更新存算分离前端。
 
 ```powershell
 Push-Location subsystems/storage
