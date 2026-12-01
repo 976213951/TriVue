@@ -93,15 +93,17 @@ node scripts/prepare-portal-shell.mjs
 
 ### 存算分离
 
-整合站使用 `public/system-3/` 中的 2026-11-09 发布产物，支持标准负载与大规模负载切换。Vite 开发和预览均可打开 `/ScalaFusion`。独立部署整合站时，将 `/ScalaFusion` 及其子页面回退到 `system-3/index.html`，并保留 `/system-3/api`、`/system-3/ws` 转发。
+整合站使用 `public/system-3/` 中基于 2026-11-26 ScalaFusion 交付包构建的前端。Vite 开发和预览均可打开 `/ScalaFusion`。独立部署整合站时，将 `/ScalaFusion` 及其子页面回退到 `system-3/index.html`，并保留 `/system-3/api`、`/system-3/ws` 转发。
 
-`subsystems/storage/` 中的对照页 Vue 源码来自 p3-02 的 2026-11-08 版本。下面的命令用于独立开发该版本。更新 `public/system-3/` 前应取得对应发布版本的源码或发布产物，以保留 11 月 9 日的页面功能。
+这版使用交付包自带的在线和历史验收入口。11 月 9 日整合页面的独立大规模负载切换控件仅见于该次构建产物。按下面的命令构建和更新存算分离前端。
 
 ```powershell
 Push-Location subsystems/storage
 npx.cmd --yes pnpm@11.19.0 install --frozen-lockfile
 npx.cmd --yes pnpm@11.19.0 --filter @research-platform/system-3 build
 Pop-Location
+Copy-Item "subsystems/storage/apps/system-3/dist/*" "public/system-3" -Recurse -Force
+node scripts/prepare-portal-shell.mjs
 ```
 
 存算分离需保留 apps 与 packages 工作区结构。首次使用此工作区的 pnpm 版本安装时，应检查锁文件兼容情况，安装失败时保留锁文件并排查错误。
