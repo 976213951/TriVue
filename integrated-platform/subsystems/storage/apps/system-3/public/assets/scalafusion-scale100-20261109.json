@@ -1,0 +1,116 @@
+{
+  "job_id": "sf-1cb93d06b9a7eb6c6554a6c07a225223",
+  "state": "done",
+  "factor": "whole_stack",
+  "verified": true,
+  "qualified": true,
+  "summary": {
+    "run_id": "20261109-scale100-1cb93d06",
+    "operations_per_trial": 302400,
+    "correctness_passed": true,
+    "repeats_complete": true,
+    "performance_gain_proven": true,
+    "summary": {
+      "native": {
+        "measured_trials": 3,
+        "seconds": [
+          1997.153857316007,
+          2037.0024854490184,
+          1886.7934798529604
+        ],
+        "median_seconds": 1997.153857316007,
+        "remote_compactions": [
+          0,
+          0,
+          0
+        ],
+        "verified": true,
+        "median_counters": {
+          "host_read_bytes": 1447276544,
+          "host_write_bytes": 2247997440,
+          "ssd_interface_total_bytes": 3695273984,
+          "storage_pod_tx_bytes": 1587720364,
+          "device_conversions": 0,
+          "internal_read_bytes": 0,
+          "internal_write_bytes": 0,
+          "read_including_internal_bytes": 1447276544
+        }
+      },
+      "common_jvm": {
+        "measured_trials": 3,
+        "seconds": [
+          1946.1912952969433,
+          1828.3884418759844,
+          2153.7046352059697
+        ],
+        "median_seconds": 1946.1912952969433,
+        "remote_compactions": [
+          0,
+          0,
+          0
+        ],
+        "verified": true,
+        "median_counters": {
+          "host_read_bytes": 1417617408,
+          "host_write_bytes": 2204823552,
+          "ssd_interface_total_bytes": 3622440960,
+          "storage_pod_tx_bytes": 1555547787,
+          "device_conversions": 0,
+          "internal_read_bytes": 0,
+          "internal_write_bytes": 0,
+          "read_including_internal_bytes": 1417617408
+        }
+      },
+      "optimized": {
+        "measured_trials": 3,
+        "seconds": [
+          1333.8095872800332,
+          1349.8691629779642,
+          1333.1548815860297
+        ],
+        "median_seconds": 1333.8095872800332,
+        "remote_compactions": [
+          9,
+          9,
+          9
+        ],
+        "verified": true,
+        "median_counters": {
+          "host_read_bytes": 991754752,
+          "host_write_bytes": 1584242176,
+          "ssd_interface_total_bytes": 2623962112,
+          "storage_pod_tx_bytes": 553975085,
+          "device_conversions": 241,
+          "internal_read_bytes": 63176704,
+          "internal_write_bytes": 15794176,
+          "read_including_internal_bytes": 1066867200
+        }
+      }
+    },
+    "completed_at": 1794163325.8929338
+  },
+  "acceptance": {
+    "exact_kv": {
+      "passed": true,
+      "live_keys": 175500,
+      "sha256": "6886679581b09ad6bc09f886d9d2b0199095917974bc3d1fe52e05a00f6fef2b"
+    },
+    "current_three_group": {
+      "passed": true,
+      "groups": 3,
+      "formal_trials": 9
+    },
+    "final_parity_scrub": {
+      "checked_stripes": 7161,
+      "mismatches": 0,
+      "passed": true
+    },
+    "cold_cache_readback": {
+      "passed": true,
+      "databases": 1
+    },
+    "general_service_unchanged": {
+      "passed": true
+    }
+  }
+}
