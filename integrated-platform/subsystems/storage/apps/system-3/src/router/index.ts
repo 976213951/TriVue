@@ -1,16 +1,24 @@
 import { createRouter, createWebHistory, type LocationQuery } from 'vue-router'
 
-const usesPortalAlias = /^\/ScalaFusion(?:\/|$)/.test(window.location.pathname)
-const base = usesPortalAlias ? '/ScalaFusion' : import.meta.env.BASE_URL
+const { pathname, search, hash } = window.location
+const usesPortalAlias = /^\/ScalaFusion(?:\/|$)/.test(pathname)
+const usesRootEntry = !usesPortalAlias && document.querySelector('meta[name="scalafusion-root-entry"][content="/"]') !== null
+const base = usesPortalAlias ? '/ScalaFusion' : usesRootEntry ? '/' : import.meta.env.BASE_URL
+const usesShortEntry = usesPortalAlias || usesRootEntry
+const benchmarkPath = usesShortEntry ? '/' : '/benchmark'
+
+if (usesRootEntry && /^\/system-3(?:\/|$)/.test(pathname)) {
+  const path = pathname.slice('/system-3'.length).replace(/^\/benchmark\/?$/, '/') || '/'
+  window.history.replaceState(window.history.state, '', path + search + hash)
+}
 
 function isComparisonJob(query: LocationQuery) {
   return typeof query.job === 'string' && query.job.startsWith('compare-')
 }
 
 function redirectToBenchmark({ query, hash }: { query: LocationQuery; hash: string }) {
-  const benchmark = usesPortalAlias ? '/' : '/benchmark'
   return {
-    path: isComparisonJob(query) ? '/diagnostics/compaction' : benchmark,
+    path: isComparisonJob(query) ? '/diagnostics/compaction' : benchmarkPath,
     query,
     hash,
   }
@@ -19,16 +27,17 @@ function redirectToBenchmark({ query, hash }: { query: LocationQuery; hash: stri
 const router = createRouter({
   history: createWebHistory(base),
   routes: [
-    ...(usesPortalAlias ? [] : [{ path: '/', redirect: redirectToBenchmark }]),
+    ...(usesShortEntry ? [] : [{ path: '/', redirect: redirectToBenchmark }]),
     {
       path: '/comparison',
       redirect: redirectToBenchmark,
     },
     {
-      path: '/benchmark',
-      alias: usesPortalAlias ? '/' : [],
+      path: benchmarkPath,
+      name: 'storage-benchmark',
+      alias: usesShortEntry ? '/benchmark' : [],
       beforeEnter: (to) => {
-        if (usesPortalAlias && isComparisonJob(to.query)) return redirectToBenchmark(to)
+        if (usesShortEntry && isComparisonJob(to.query)) return redirectToBenchmark(to)
       },
       component: () => import('../views/FullStackView.vue'),
     },
